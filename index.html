@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Monitoring Pelamar &amp; Formasi CPNS 2026–2027 (Data BKN)</title>
+    <style>
+        /* =====================================================================
+           DESIGN TOKENS & BASE RESET (100% Pure CSS - Zero CDN Dependency)
+           ===================================================================== */
+        :root {
+            --bg-page: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --text-main: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --border-blue: #dbeafe;
+            --bkn-dark: #0b2a55;
+            --bkn-navy: #0f3d7a;
+            --bkn-primary: #1d63b8;
+            --bkn-sky: #0284c7;
+            --emerald-600: #059669;
+            --emerald-100: #d1fae5;
+            --emerald-700: #047857;
+            --rose-600: #e11d48;
+            --rose-100: #ffe4e6;
+            --rose-700: #be123c;
+            --orange-100: #ffedd5;
+            --orange-700: #c2410c;
+            --yellow-100: #fef9c3;
+            --yellow-800: #854d0e;
+            --cyan-100: #cffafe;
+            --cyan-800: #155e75;
+            --amber-50: #fffbeb;
+            --amber-200: #fde68a;
+            --amber-800: #92400e;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 6px 18px rgba(15, 61, 122, 0.14);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button, input, select {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .hidden { display: none !important; }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* =====================================================================
+           HEADER & TOP SEGMENTED TAB BAR (Tablet/Desktop)
+           ===================================================================== */
+        .app-header {
+            background: linear-gradient(135deg, #0f3d7a 0%, #155099 52%, #1d63b8 100%);
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-accent-line {
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(90deg, #38bdf8, #60a5fa, #22d3ee);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 14px;
+        }
+
+        .header-inner {
+            padding: 16px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .brand-bar {
+            width: 5px;
+            min-height: 50px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #38bdf8, #67e8f9);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: #e0f2fe;
+            margin-bottom: 5px;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #34d399;
+            display: inline-block;
+            animation: pulse 1.8s infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+
+        .header-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+        }
+
+        .header-subtitle {
+            font-size: 0.78rem;
+            color: rgba(224, 242, 254, 0.94);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .top-tabs {
+            display: none;
+            align-items: center;
+            gap: 4px;
+            padding: 4px;
+            border-radius: 14px;
+            background: rgba(11, 42, 85, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            flex-shrink: 0;
+        }
+
+        .top-tab-btn {
+            padding: 8px 13px;
+            border-radius: 10px;
+            font-size: 0.79rem;
+            font-weight: 700;
+            color: rgba(224, 242, 254, 0.88);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .top-tab-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .top-tab-btn.active {
+            background: #ffffff;
+            color: var(--bkn-navy);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .badge-new {
+            font-size: 9px;
+            font-weight: 800;
+            padding: 2px 5px;
+            border-radius: 5px;
+            background: #10b981;
+            color: #ffffff;
+            letter-spacing: 0.04em;
+            line-height: 1;
+        }
+
+        /* =====================================================================
+           MAIN LAYOUT & CARDS
+           ===================================================================== */
+        .main-content {
+            flex: 1;
+            padding: 16px 0 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-blue);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* KPI GRID */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .kpi-card {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .kpi-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .kpi-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .kpi-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .kpi-value {
+            font-size: 1.28rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-top: 6px;
+            line-height: 1.2;
+        }
+
+        .kpi-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .kpi-highlight {
+            background: linear-gradient(145deg, #0b2a55, #0f3d7a);
+            color: #ffffff;
+            border-color: #0f3d7a;
+        }
+
+        .kpi-highlight .kpi-label {
+            color: #7dd3fc;
+        }
+
+        .kpi-highlight-val {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-top: 4px;
+        }
+
+        .highlight-rows {
+            margin-top: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 10.5px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            padding-top: 6px;
+        }
+
+        .highlight-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .highlight-val {
+            font-weight: 700;
+            color: #ffffff;
+            text-align: right;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* =====================================================================
+           PURE HTML/CSS HORIZONTAL BAR CHART (SINGLE & DUAL BAR)
+           ===================================================================== */
+        .chart-header {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chart-title-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .title-accent {
+            width: 5px;
+            height: 24px;
+            border-radius: 999px;
+            background: var(--bkn-primary);
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .section-sub {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .chart-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+        }
+
+        .select-control {
+            font-size: 12px;
+            font-weight: 600;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 10px;
+            padding: 7px 10px;
+            min-height: 36px;
+            outline: none;
+        }
+
+        .select-control:focus {
+            border-color: var(--bkn-primary);
+            box-shadow: 0 0 0 2px rgba(29, 99, 184, 0.15);
+        }
+
+        .btn-soft {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 12px;
+            border-radius: 10px;
+            background: #f1f5f9;
+            color: #334155;
+            min-height: 36px;
+            white-space: nowrap;
+            transition: background 0.15s;
+        }
+
+        .btn-soft:hover { background: #e2e8f0; }
+
+        .chart-body {
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chart-legend-inline {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .legend-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        .bar-row {
+            display: grid;
+            grid-template-columns: 108px 1fr;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+        }
+
+        .bar-label {
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: right;
+        }
+
+        .bar-track-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .bar-track {
+            flex: 1;
+            height: 22px;
+            background: #f1f5f9;
+            border-radius: 7px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 7px;
+            transition: width 0.3s ease;
+            min-width: 4px;
+        }
+
+        .bar-value {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            min-width: 66px;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .dual-bar-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .dual-bar-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dual-track {
+            flex: 1;
+            height: 11px;
+            background: #f1f5f9;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .dual-val {
+            font-size: 10.5px;
+            font-weight: 700;
+            min-width: 62px;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        /* =====================================================================
+           CONTROLS: SEARCH, COMPARE RANGE, QUICK SORT, FILTER PILLS
+           ===================================================================== */
+        .controls-card {
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .divider-top {
+            padding-top: 12px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .compare-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .small-heading {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .chip-row {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+
+        .chip-btn {
+            flex-shrink: 0;
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            min-height: 36px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+
+        .chip-btn:hover { background: #f1f5f9; }
+
+        .chip-btn.active-dark {
+            background: var(--bkn-navy);
+            color: #ffffff;
+            border-color: var(--bkn-navy);
+        }
+
+        .chip-btn.active-blue {
+            background: #dbeafe;
+            color: var(--bkn-navy);
+            border-color: var(--bkn-primary);
+        }
+
+        .chip-count {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 6px;
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .chip-btn.active-dark .chip-count {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+
+        .search-row {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-input {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 38px 10px 38px;
+            font-size: 13.5px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.15s;
+        }
+
+        .search-input:focus {
+            background: #ffffff;
+            border-color: var(--bkn-primary);
+            box-shadow: 0 0 0 3px rgba(29, 99, 184, 0.14);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 15px;
+            pointer-events: none;
+        }
+
+        .clear-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .clear-btn:hover { background: #e2e8f0; }
+
+        .search-extras {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .checkbox-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: var(--amber-50);
+            border: 1px solid var(--amber-200);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--amber-800);
+            cursor: pointer;
+            min-height: 38px;
+        }
+
+        .checkbox-pill input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--bkn-primary);
+        }
+
+        .view-toggle {
+            display: inline-flex;
+            padding: 3px;
+            border-radius: 10px;
+            background: #f1f5f9;
+            border: 1px solid var(--border-color);
+        }
+
+        .view-toggle button {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748b;
+        }
+
+        .view-toggle button.active {
+            background: #ffffff;
+            color: var(--bkn-navy);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sort-row {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-sort-dir {
+            padding: 9px 14px;
+            border-radius: 10px;
+            background: var(--bkn-navy);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            min-height: 38px;
+            white-space: nowrap;
+            transition: background 0.15s;
+        }
+
+        .btn-sort-dir:hover { background: var(--bkn-primary); }
+
+        .legend-toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .btn-info-scale {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--bkn-primary);
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        .legend-panel {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 12px;
+        }
+
+        .legend-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .legend-item {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 7px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11.5px;
+        }
+
+        /* =====================================================================
+           BADGES
+           ===================================================================== */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-size: 10.5px;
+            font-weight: 700;
+            white-space: nowrap;
+            line-height: 1.3;
+        }
+
+        .badge-sangat-ketat { background: var(--rose-100); color: var(--rose-700); border: 1px solid #fecdd3; }
+        .badge-ketat { background: var(--orange-100); color: var(--orange-700); border: 1px solid #fed7aa; }
+        .badge-sedang { background: var(--yellow-100); color: var(--yellow-800); border: 1px solid #fde047; }
+        .badge-peluang-besar { background: var(--emerald-100); color: var(--emerald-700); border: 1px solid #a7f3d0; }
+        .badge-peluang-emas { background: var(--cyan-100); color: var(--cyan-800); border: 1px solid #a5f3fc; }
+        .badge-belum { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+        .badge-max { background: #d1fae5; color: #047857; border: 1px solid #a7f3d0; border-radius: 999px; font-size: 10px; }
+        .badge-min { background: #ffe4e6; color: #be123c; border: 1px solid #fecdd3; border-radius: 999px; font-size: 10px; }
+        .badge-baru { background: #cffafe; color: #155e75; border: 1px solid #a5f3fc; border-radius: 999px; font-size: 10px; }
+        .badge-short { background: #f1f5f9; color: #475569; font-size: 10px; padding: 2px 6px; border-radius: 6px; font-weight: 600; }
+
+        /* =====================================================================
+           MOBILE CARD LIST
+           ===================================================================== */
+        .mobile-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .inst-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 14px;
+            border: 1px solid var(--border-blue);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .inst-card.is-belum {
+            background: #fffbeb;
+            border-color: #fde68a;
+        }
+
+        .inst-card-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .inst-card-title-wrap {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .rank-num {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .inst-name {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+
+        .inst-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .card-badges {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .stat-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .stat-box {
+            background: var(--bg-subtle);
+            border: 1px solid #f1f5f9;
+            border-radius: 10px;
+            padding: 8px 10px;
+        }
+
+        .stat-box.blue { background: #eff6ff; border-color: #dbeafe; }
+        .stat-box.green { background: #ecfdf5; border-color: #d1fae5; }
+        .stat-box.indigo { background: #eef2ff; border-color: #e0e7ff; }
+
+        .stat-box-label {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .stat-box.blue .stat-box-label { color: var(--bkn-primary); }
+        .stat-box.green .stat-box-label { color: var(--emerald-700); }
+        .stat-box.indigo .stat-box-label { color: #4338ca; }
+
+        .stat-box-val {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-top: 2px;
+        }
+
+        .progress-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .progress-head {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #f1f5f9;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1d63b8, #38bdf8);
+            border-radius: 999px;
+        }
+
+        /* =====================================================================
+           RESPONSIVE TABLE (Tablet & Desktop, opsional di HP)
+           ===================================================================== */
+        .table-card { overflow: hidden; }
+
+        .table-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        .data-table thead th {
+            background: var(--bkn-navy);
+            color: #ffffff;
+            padding: 12px 12px;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .data-table thead th.sortable {
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .data-table thead th.sortable:hover {
+            background: var(--bkn-primary);
+        }
+
+        .data-table tbody td {
+            padding: 12px 12px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        .data-table tbody tr:hover td { background: #f8fafc; }
+        .data-table tbody tr.row-belum td { background: #fffbeb; }
+
+        .col-sticky {
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            background: #ffffff;
+            min-width: 195px;
+            box-shadow: 2px 0 6px -2px rgba(15, 23, 42, 0.1);
+        }
+
+        .data-table thead th.col-sticky {
+            background: var(--bkn-navy);
+            z-index: 3;
+        }
+
+        .data-table tbody tr:hover td.col-sticky { background: #f8fafc; }
+        .data-table tbody tr.row-belum td.col-sticky { background: #fffbeb; }
+
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+
+        .mini-bar-bg {
+            width: 100%;
+            height: 5px;
+            background: #f1f5f9;
+            border-radius: 999px;
+            margin-top: 4px;
+            overflow: hidden;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .mini-bar-blue { background: var(--bkn-primary); height: 100%; border-radius: 999px; }
+        .mini-bar-green { background: #10b981; height: 100%; border-radius: 999px; }
+
+        /* EMPTY STATE & FOOTER */
+        .empty-state {
+            padding: 36px 20px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            margin-top: 12px;
+            padding: 9px 16px;
+            border-radius: 10px;
+            background: var(--bkn-primary);
+            color: #ffffff;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+
+        .app-footer {
+            background: #ffffff;
+            border-top: 1px solid var(--border-blue);
+            padding: 14px 0;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* =====================================================================
+           STICKY BOTTOM NAVIGATION BAR (5 ITEMS - Mobile < 768px)
+           ===================================================================== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border-color);
+            box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            height: calc(64px + env(safe-area-inset-bottom, 0px));
+        }
+
+        .bottom-tab-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #64748b;
+            border-top: 2.5px solid transparent;
+            position: relative;
+            padding: 4px 2px;
+        }
+
+        .bottom-tab-btn svg {
+            width: 19px;
+            height: 19px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .bottom-tab-btn.active {
+            color: var(--bkn-primary);
+            border-top-color: var(--bkn-primary);
+            background: rgba(239, 246, 255, 0.75);
+        }
+
+        .bottom-new-dot {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            font-size: 7.5px;
+            font-weight: 800;
+            padding: 1px 4px;
+            border-radius: 4px;
+            background: #10b981;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        /* =====================================================================
+           RESPONSIVE BREAKPOINTS (Tablet >= 768px & Desktop >= 1024px)
+           ===================================================================== */
+        @media (min-width: 768px) {
+            body { padding-bottom: 0; }
+            .container { padding: 0 24px; }
+            .header-inner {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 20px 0;
+            }
+            .header-title { font-size: 1.5rem; }
+            .header-subtitle { font-size: 0.85rem; }
+            .top-tabs { display: inline-flex; }
+            .bottom-nav { display: none; }
+            .view-toggle { display: none; }
+            .chart-header {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .compare-bar {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .sort-row {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .legend-grid { grid-template-columns: repeat(3, 1fr); }
+            .bar-row { grid-template-columns: 165px 1fr; }
+            .footer-inner {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .kpi-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 16px;
+            }
+            .kpi-value { font-size: 1.65rem; }
+            .search-row {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .search-box { max-width: 420px; }
+            .legend-grid { grid-template-columns: repeat(5, 1fr); }
+            .col-sticky { position: static; box-shadow: none; }
+            .bar-row { grid-template-columns: 210px 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="brand-row">
+                    <div class="brand-bar"></div>
+                    <div>
+                        <div class="brand-pill">
+                            <span class="pulse-dot"></span>
+                            <span id="header-badge-date">Data hingga 11 Desember 2026 Pukul 12.30 WIB</span>
+                        </div>
+                        <h1 class="header-title">Monitoring Pelamar &amp; Formasi CPNS 2026–2027</h1>
+                        <p id="header-subtitle" class="header-subtitle">
+                            Data Resmi BKN • 1.170.816 Pelamar • 539.239 Submit • 23 Instansi
+                        </p>
+                    </div>
+                </div>
+
+                <!-- TOP SEGMENTED TAB BAR (Tablet & Desktop >= 768px) -->
+                <nav class="top-tabs" aria-label="Navigasi Tab Desktop">
+                    <button type="button" class="top-tab-btn active" data-tab="d11">
+                        <span class="pulse-dot"></span>
+                        <span>Update 11 Des</span>
+                        <span class="badge-new">NEW</span>
+                    </button>
+                    <button type="button" class="top-tab-btn" data-tab="d8">8 Des</button>
+                    <button type="button" class="top-tab-btn" data-tab="d4">4 Des</button>
+                    <button type="button" class="top-tab-btn" data-tab="d1">1 Des</button>
+                    <button type="button" class="top-tab-btn" data-tab="compare">Perbandingan</button>
+                </nav>
+            </div>
+        </div>
+        <div class="header-accent-line"></div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container main-content">
+
+        <!-- 1. KPI CARDS -->
+        <section class="kpi-grid" aria-label="Ringkasan Statistik">
+            <div class="card kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-label">Total Pelamar</span>
+                    <span class="kpi-icon" style="background:#eff6ff;color:#1d63b8;">👥</span>
+                </div>
+                <div id="kpi-pelamar" class="kpi-value tabular-nums">-</div>
+                <div id="kpi-pelamar-sub" class="kpi-sub">-</div>
+            </div>
+
+            <div class="card kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-label">Total Submit</span>
+                    <span class="kpi-icon" style="background:#ecfdf5;color:#059669;">✅</span>
+                </div>
+                <div id="kpi-submit" class="kpi-value tabular-nums">-</div>
+                <div id="kpi-submit-sub" class="kpi-sub">-</div>
+            </div>
+
+            <div class="card kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-label">Total Kuota Formasi</span>
+                    <span class="kpi-icon" style="background:#eef2ff;color:#4f46e5;">🏛️</span>
+                </div>
+                <div id="kpi-kuota" class="kpi-value tabular-nums">-</div>
+                <div id="kpi-kuota-sub" class="kpi-sub">-</div>
+            </div>
+
+            <div class="card kpi-card kpi-highlight">
+                <div class="kpi-top">
+                    <span class="kpi-label">Rata-Rata Keketatan</span>
+                    <span style="font-size:13px;">⚖️</span>
+                </div>
+                <div id="kpi-avg-keketatan" class="kpi-highlight-val tabular-nums">-</div>
+                <div class="highlight-rows">
+                    <div class="highlight-row">
+                        <span style="color:#93c5fd;font-weight:600;">👑 Terbanyak:</span>
+                        <span id="kpi-terbanyak" class="highlight-val">-</span>
+                    </div>
+                    <div class="highlight-row">
+                        <span style="color:#fda4af;font-weight:600;">🔥 Terketat:</span>
+                        <span id="kpi-terketat" class="highlight-val">-</span>
+                    </div>
+                    <div class="highlight-row">
+                        <span style="color:#6ee7b7;font-weight:600;">🌿 Terendah:</span>
+                        <span id="kpi-terendah" class="highlight-val">-</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. GRAFIK BATANG HORIZONTAL INTERAKTIF (100% Pure HTML/CSS) -->
+        <section class="card" aria-label="Grafik Perbandingan">
+            <div class="chart-header">
+                <div class="chart-title-left">
+                    <div class="title-accent"></div>
+                    <div>
+                        <h2 id="chart-title" class="section-title">Grafik Jumlah Pelamar</h2>
+                        <p id="chart-subtitle" class="section-sub">Mengikuti urutan &amp; filter aktif</p>
+                    </div>
+                </div>
+                <div class="chart-controls no-scrollbar">
+                    <select id="chart-metric" class="select-control" aria-label="Pilih Metrik Grafik">
+                        <option value="pelamar">Pelamar</option>
+                        <option value="submit">Submit</option>
+                        <option value="kuota">Kuota Formasi</option>
+                        <option value="keketatan">Keketatan (x)</option>
+                        <option value="pelamar_vs_kuota">Pelamar vs Kuota</option>
+                        <option value="lonjakan_pelamar" id="opt-lonjakan" class="hidden">Lonjakan Pelamar (+Δ)</option>
+                    </select>
+                    <select id="chart-limit" class="select-control" aria-label="Jumlah Bar Grafik">
+                        <option value="5">Top 5</option>
+                        <option value="10">Top 10</option>
+                        <option value="23">Semua (23)</option>
+                    </select>
+                    <button type="button" id="toggle-chart-btn" class="btn-soft">Sembunyikan</button>
+                </div>
+            </div>
+            <div id="chart-body" class="chart-body"></div>
+        </section>
+
+        <!-- 3. KONTROL PENCARIAN, SORTING & FILTER KEKETATAN -->
+        <section class="card controls-card" aria-label="Pencarian dan Filter">
+            <!-- Pemilih Rentang Periode Perbandingan (Khusus Tab Perbandingan) -->
+            <div id="compare-range-bar" class="compare-bar hidden">
+                <span class="small-heading">Rentang Perbandingan</span>
+                <div class="chip-row no-scrollbar">
+                    <button type="button" class="chip-btn compare-range-btn" data-range="d8_to_d11">8 Des → 11 Des (Terbaru)</button>
+                    <button type="button" class="chip-btn compare-range-btn" data-range="d4_to_d11">4 Des → 11 Des (1 Minggu)</button>
+                    <button type="button" class="chip-btn compare-range-btn" data-range="d1_to_d11">1 Des → 11 Des (Total)</button>
+                    <button type="button" class="chip-btn compare-range-btn" data-range="d4_to_d8">4 Des → 8 Des</button>
+                    <button type="button" class="chip-btn compare-range-btn" data-range="d1_to_d8">1 Des → 8 Des</button>
+                    <button type="button" class="chip-btn compare-range-btn" data-range="d1_to_d4">1 Des → 4 Des</button>
+                </div>
+            </div>
+
+            <!-- Baris Pencarian + Checkbox Kemdiktisaintek + Toggle Kartu/Tabel -->
+            <div class="search-row">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="search-input" class="search-input" placeholder="Cari instansi (Kemenhut, BSSN, Kemdiktisaintek)...">
+                    <button type="button" id="clear-search" class="clear-btn hidden" aria-label="Hapus pencarian">✕</button>
+                </div>
+
+                <div class="search-extras">
+                    <label id="belum-tayang-wrapper" class="checkbox-pill hidden">
+                        <input type="checkbox" id="toggle-belum-tayang">
+                        <span>Tampilkan Kemdiktisaintek (Belum Tayang)</span>
+                    </label>
+
+                    <div class="view-toggle" role="group" aria-label="Mode Tampilan Mobile">
+                        <button type="button" id="view-card-btn" class="active">Kartu</button>
+                        <button type="button" id="view-table-btn">Tabel</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Sort Chips + Tombol Arah Urutan -->
+            <div class="sort-row divider-top">
+                <div id="quick-sort-chips" class="chip-row no-scrollbar"></div>
+                <button type="button" id="toggle-sort-dir-btn" class="btn-sort-dir">Tertinggi ↓</button>
+            </div>
+
+            <!-- Filter Pill Keketatan + Info Skala -->
+            <div class="divider-top" style="display:flex;flex-direction:column;gap:10px;">
+                <div class="legend-toggle-row">
+                    <span class="small-heading">Filter Kategori Keketatan</span>
+                    <button type="button" id="toggle-legend-btn" class="btn-info-scale">ℹ️ Info Skala Keketatan</button>
+                </div>
+                <div id="keketatan-filter-pills" class="chip-row no-scrollbar"></div>
+                <div id="keketatan-legend-panel" class="legend-panel hidden">
+                    <div style="font-weight:700;color:#0f172a;">Panduan Skala Keketatan (Pelamar ÷ Kuota Formasi)</div>
+                    <div class="legend-grid">
+                        <div class="legend-item"><span style="font-weight:700;color:#be123c;">🔥 Sangat Ketat</span><span>≥ 25x</span></div>
+                        <div class="legend-item"><span style="font-weight:700;color:#c2410c;">⚡ Ketat</span><span>10 – 24,9x</span></div>
+                        <div class="legend-item"><span style="font-weight:700;color:#854d0e;">⚖️ Sedang</span><span>5 – 9,9x</span></div>
+                        <div class="legend-item"><span style="font-weight:700;color:#047857;">🌿 Peluang Besar</span><span>1 – 4,9x</span></div>
+                        <div class="legend-item"><span style="font-weight:700;color:#155e75;">💎 Peluang Emas</span><span>&lt; 1x</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. DAFTAR DATA (MOBILE CARD LIST & RESPONSIVE TABLE) -->
+        <section aria-label="Data Instansi CPNS">
+            <div id="mobile-card-list" class="mobile-cards"></div>
+
+            <div id="table-wrapper" class="card table-card hidden">
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <thead id="table-head"></thead>
+                        <tbody id="table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="empty-state" class="card empty-state hidden">
+                <div style="font-weight:700;font-size:15px;">Tidak ada instansi yang cocok</div>
+                <p style="font-size:12.5px;color:#64748b;margin-top:4px;">Coba ubah kata kunci pencarian atau pilih filter "Semua".</p>
+                <button type="button" id="reset-filter-btn" class="btn-primary">Reset Pencarian &amp; Filter</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div class="container footer-inner">
+            <p>Sumber: Statistik Resmi BKN RI (1 Des, 4 Des, 8 Des &amp; 11 Des 2026) &amp; Rekap Kuota Formasi CPNS 2026–2027.</p>
+            <p style="color:#94a3b8;margin-top:4px;">100% Standalone • Mobile-First Dashboard</p>
+        </div>
+    </footer>
+
+    <!-- STICKY BOTTOM NAVIGATION BAR (5 ITEMS - Mobile < 768px) -->
+    <nav class="bottom-nav" aria-label="Navigasi Bawah Mobile">
+        <button type="button" class="bottom-tab-btn active" data-tab="d11">
+            <span class="bottom-new-dot">NEW</span>
+            <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>11 Des</span>
+        </button>
+        <button type="button" class="bottom-tab-btn" data-tab="d8">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>8 Des</span>
+        </button>
+        <button type="button" class="bottom-tab-btn" data-tab="d4">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>4 Des</span>
+        </button>
+        <button type="button" class="bottom-tab-btn" data-tab="d1">
+            <svg viewBox="0 0 24 24"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
+            <span>1 Des</span>
+        </button>
+        <button type="button" class="bottom-tab-btn" data-tab="compare">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Banding</span>
+        </button>
+    </nav>
+
+    <!-- =====================================================================
+         JAVASCRIPT VANILLA MURNI (ZERO EXTERNAL DEPENDENCIES)
+         ===================================================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. DATASET LENGKAP 23 INSTANSI CPNS 2026-2027 (EXACT NUMBERS)
+            const RAW_DATA = [
+                { id: 1,  name: "Kementerian Kehutanan", short: "Kemenhut", kuota: 70000, d1: { p: 54657, s: 13281 }, d4: { p: 97788, s: 36262 }, d8: { p: 146865, s: 64802 }, d11: { p: 188965, s: 93205 } },
+                { id: 2,  name: "Kementerian Imigrasi dan Pemasyarakatan", short: "Kemenimipas", kuota: 10629, d1: { p: 11804, s: 1231 }, d4: { p: 62059, s: 20454 }, d8: { p: 114674, s: 48644 }, d11: { p: 156041, s: 75737 } },
+                { id: 3,  name: "Kementerian Hukum", short: "Kemenkum", kuota: 1297, d1: { p: 46526, s: 14292 }, d4: { p: 67288, s: 28817 }, d8: { p: 92694, s: 45923 }, d11: { p: 114905, s: 62116 } },
+                { id: 4,  name: "Kementerian Hak Asasi Manusia", short: "KemenHAM", kuota: 1000, d1: { p: 32669, s: 9430 }, d4: { p: 51403, s: 21761 }, d8: { p: 73630, s: 36008 }, d11: { p: 91746, s: 49375 } },
+                { id: 5,  name: "Badan Pusat Statistik", short: "BPS RI", kuota: 7285, d1: { p: 4991, s: 695 }, d4: { p: 28378, s: 9191 }, d8: { p: 59562, s: 24457 }, d11: { p: 88167, s: 42152 } },
+                { id: 6,  name: "Kementerian Pertanian", short: "Kementan", kuota: 2364, d1: { p: 9045, s: 1704 }, d4: { p: 26942, s: 9456 }, d8: { p: 47054, s: 20119 }, d11: { p: 64088, s: 31117 } },
+                { id: 7,  name: "Kementerian Pendidikan Dasar dan Menengah", short: "Kemendikdasmen", kuota: 3187, d1: { p: 475, s: 4 }, d4: { p: 18442, s: 3242 }, d8: { p: 37433, s: 9649 }, d11: { p: 51824, s: 17266 } },
+                { id: 8,  name: "Mahkamah Agung RI", short: "MA RI", kuota: 4430, d1: { p: 19783, s: 914 }, d4: { p: 29982, s: 4013 }, d8: { p: 41532, s: 7781 }, d11: { p: 51595, s: 13292 } },
+                { id: 9,  name: "Badan Pengawasan Keuangan dan Pembangunan", short: "BPKP RI", kuota: 2007, d1: { p: 20251, s: 5623 }, d4: { p: 29724, s: 11784 }, d8: { p: 41156, s: 18834 }, d11: { p: 51390, s: 26053 } },
+                { id: 10, name: "Badan Gizi Nasional", short: "BGN", kuota: 1618, d1: { p: 10779, s: 1515 }, d4: { p: 21353, s: 5639 }, d8: { p: 33413, s: 11234 }, d11: { p: 44208, s: 17680 } },
+                { id: 11, name: "Kementerian Koperasi", short: "Kemenkop", kuota: 986, d1: { p: 21476, s: 6152 }, d4: { p: 27315, s: 11208 }, d8: { p: 34138, s: 16193 }, d11: { p: 40428, s: 21095 } },
+                { id: 12, name: "Badan Pemeriksa Keuangan", short: "BPK RI", kuota: 952, d1: { p: 21658, s: 4308 }, d4: { p: 25861, s: 7770 }, d8: { p: 31255, s: 11451 }, d11: { p: 35980, s: 15032 } },
+                { id: 13, name: "Kementerian Kelautan dan Perikanan", short: "KKP", kuota: 2132, d1: { p: 9284, s: 2426 }, d4: { p: 16415, s: 6169 }, d8: { p: 25172, s: 11084 }, d11: { p: 32731, s: 16144 } },
+                { id: 14, name: "Kementerian Kesehatan", short: "Kemenkes", kuota: 12612, d1: { p: 2295, s: 194 }, d4: { p: 12074, s: 3577 }, d8: { p: 20608, s: 7843 }, d11: { p: 27923, s: 12190 } },
+                { id: 15, name: "Kementerian Pendidikan Tinggi, Sains, dan Teknologi", short: "Kemdiktisaintek", kuota: 10456, d1: null, d4: null, d8: { p: 4698, s: 573 }, d11: { p: 25658, s: 8258 } },
+                { id: 16, name: "Kementerian Keuangan", short: "Kemenkeu", kuota: 1915, d1: { p: 4538, s: 944 }, d4: { p: 11426, s: 4093 }, d8: { p: 19279, s: 8350 }, d11: { p: 25610, s: 12391 } },
+                { id: 17, name: "Kementerian Agama", short: "Kemenag", kuota: 5840, d1: { p: 2101, s: 291 }, d4: { p: 8395, s: 3049 }, d8: { p: 15234, s: 6748 }, d11: { p: 20514, s: 10441 } },
+                { id: 18, name: "Badan Siber dan Sandi Negara", short: "BSSN", kuota: 200, d1: { p: 14923, s: 1686 }, d4: { p: 16337, s: 1426 }, d8: { p: 18192, s: 2352 }, d11: { p: 19605, s: 3344 } },
+                { id: 19, name: "Kepolisian Negara", short: "Polri", kuota: 750, d1: { p: 6027, s: 495 }, d4: { p: 8329, s: 1698 }, d8: { p: 10646, s: 2760 }, d11: { p: 12667, s: 4192 } },
+                { id: 20, name: "Kementerian Kependudukan Dan Pembangunan Keluarga/BKKBN", short: "Kemendukbangga", kuota: 1049, d1: { p: 1579, s: 139 }, d4: { p: 4641, s: 1024 }, d8: { p: 8549, s: 2745 }, d11: { p: 12257, s: 4736 } },
+                { id: 21, name: "Kejaksaan Republik Indonesia", short: "Kejaksaan RI", kuota: 1660, d1: { p: 1761, s: 61 }, d4: { p: 2811, s: 345 }, d8: { p: 4211, s: 736 }, d11: { p: 5597, s: 1401 } },
+                { id: 22, name: "Badan Intelijen Negara", short: "BIN", kuota: 300, d1: { p: 329, s: 4 }, d4: { p: 1963, s: 154 }, d8: { p: 3555, s: 399 }, d11: { p: 4750, s: 784 } },
+                { id: 23, name: "Kementerian Luar Negeri", short: "Kemlu", kuota: 285, d1: { p: 110, s: 0 }, d4: { p: 1620, s: 294 }, d8: { p: 3033, s: 766 }, d11: { p: 4167, s: 1238 } }
+            ];
+
+            function calcMetrics(snap, kuota) {
+                if (!snap) return { pelamar: null, submit: null, keketatan: null, rasio: null };
+                return {
+                    pelamar: snap.p,
+                    submit: snap.s,
+                    keketatan: snap.p / kuota,
+                    rasio: snap.p > 0 ? (snap.s / snap.p) * 100 : 0
+                };
+            }
+
+            const DATASET = RAW_DATA.map(function (d) {
+                return {
+                    id: d.id,
+                    name: d.name,
+                    short: d.short,
+                    kuota: d.kuota,
+                    d1: calcMetrics(d.d1, d.kuota),
+                    d4: calcMetrics(d.d4, d.kuota),
+                    d8: calcMetrics(d.d8, d.kuota),
+                    d11: calcMetrics(d.d11, d.kuota)
+                };
+            });
+
+            // 2. STATE APLIKASI
+            const state = {
+                activeTab: 'd11',           // 'd11' | 'd8' | 'd4' | 'd1' | 'compare'
+                compareRange: 'd8_to_d11',  // 'd8_to_d11' | 'd4_to_d11' | 'd1_to_d11' | 'd4_to_d8' | 'd1_to_d8' | 'd1_to_d4'
+                searchQuery: '',
+                filterKeketatan: 'all',
+                showBelumTayang: false,
+                sortCol: 'pelamar',
+                sortDir: 'desc',
+                mobileViewMode: 'card',     // 'card' | 'table'
+                chartVisible: true,
+                chartLimit: window.innerWidth < 768 ? 5 : 10,
+                chartMetric: 'pelamar'
+            };
+
+            let initialized = false;
+
+            // 3. FORMATTERS & HELPERS
+            function fmtNum(n) {
+                if (n === null || n === undefined) return '—';
+                return new Intl.NumberFormat('id-ID').format(n);
+            }
+            function fmtPct(n, dec) {
+                if (n === null || n === undefined) return '—';
+                const d = typeof dec === 'number' ? dec : 1;
+                return n.toFixed(d).replace('.', ',') + '%';
+            }
+            function fmtSigned(n) {
+                if (n === null || n === undefined) return '—';
+                return (n > 0 ? '+' : '') + fmtNum(n);
+            }
+            function fmtRatio(n) {
+                if (n === null || n === undefined) return '—';
+                return n.toFixed(1).replace('.', ',') + 'x';
+            }
+            function fmtRatio1ToX(n) {
+                if (n === null || n === undefined) return '—';
+                return '1 : ' + n.toFixed(1).replace('.', ',');
+            }
+
+            const COMPARE_MAP = {
+                d8_to_d11: { from: 'd8', to: 'd11', fromLabel: '8 Des', toLabel: '11 Des' },
+                d4_to_d11: { from: 'd4', to: 'd11', fromLabel: '4 Des', toLabel: '11 Des' },
+                d1_to_d11: { from: 'd1', to: 'd11', fromLabel: '1 Des', toLabel: '11 Des' },
+                d4_to_d8:  { from: 'd4', to: 'd8',  fromLabel: '4 Des', toLabel: '8 Des' },
+                d1_to_d8:  { from: 'd1', to: 'd8',  fromLabel: '1 Des', toLabel: '8 Des' },
+                d1_to_d4:  { from: 'd1', to: 'd4',  fromLabel: '1 Des', toLabel: '4 Des' }
+            };
+
+            function getCompareKeys() {
+                return COMPARE_MAP[state.compareRange] || COMPARE_MAP.d8_to_d11;
+            }
+
+            function getActivePeriodKey() {
+                if (state.activeTab === 'compare') return getCompareKeys().to;
+                return state.activeTab;
+            }
+
+            function getPeriodLabel(key) {
+                if (key === 'd1') return '1 Des';
+                if (key === 'd4') return '4 Des';
+                if (key === 'd8') return '8 Des';
+                return '11 Des';
+            }
+
+            function isItemBelumTayang(item) {
+                return item[getActivePeriodKey()].pelamar === null;
+            }
+
+            function getCompareStats(item) {
+                const keys = getCompareKeys();
+                const a = item[keys.from];
+                const b = item[keys.to];
+                const newlyLaunched = a.pelamar === null && b.pelamar !== null;
+                if (b.pelamar === null) {
+                    return { newlyLaunched: false, deltaPelamar: null, pctPelamar: null, deltaSubmit: null, pctSubmit: null, fromK: null, toK: null };
+                }
+                if (newlyLaunched) {
+                    return { newlyLaunched: true, deltaPelamar: b.pelamar, pctPelamar: null, deltaSubmit: b.submit, pctSubmit: null, fromK: null, toK: b.keketatan };
+                }
+                const deltaPelamar = b.pelamar - a.pelamar;
+                const pctPelamar = a.pelamar > 0 ? (deltaPelamar / a.pelamar) * 100 : 0;
+                const deltaSubmit = b.submit - a.submit;
+                const pctSubmit = a.submit > 0 ? (deltaSubmit / a.submit) * 100 : (b.submit > 0 ? 100 : 0);
+                return { newlyLaunched: false, deltaPelamar: deltaPelamar, pctPelamar: pctPelamar, deltaSubmit: deltaSubmit, pctSubmit: pctSubmit, fromK: a.keketatan, toK: b.keketatan };
+            }
+
+            function getKeketatanInfo(ratio) {
+                if (ratio === null || ratio === undefined) {
+                    return { key: 'belum_tayang', label: '⏳ Belum Tayang', cls: 'badge-belum', color: '#94a3b8' };
+                }
+                if (ratio >= 25) return { key: 'sangat_ketat', label: '🔥 Sangat Ketat', cls: 'badge-sangat-ketat', color: '#e11d48' };
+                if (ratio >= 10) return { key: 'ketat', label: '⚡ Ketat', cls: 'badge-ketat', color: '#ea580c' };
+                if (ratio >= 5) return { key: 'sedang', label: '⚖️ Sedang', cls: 'badge-sedang', color: '#ca8a04' };
+                if (ratio >= 1) return { key: 'peluang_besar', label: '🌿 Peluang Besar', cls: 'badge-peluang-besar', color: '#059669' };
+                return { key: 'peluang_emas', label: '💎 Peluang Emas', cls: 'badge-peluang-emas', color: '#0891b2' };
+            }
+
+            // 4. UPDATE NAVIGASI & HEADER
+            function updateNavigation() {
+                const badgeEl = document.getElementById('header-badge-date');
+                const subEl = document.getElementById('header-subtitle');
+
+                if (state.activeTab === 'd11') {
+                    badgeEl.textContent = 'Data hingga 11 Desember 2026 Pukul 12.30 WIB';
+                    subEl.textContent = 'Data Resmi BKN • 1.170.816 Pelamar • 539.239 Submit • 23 Instansi';
+                } else if (state.activeTab === 'd8') {
+                    badgeEl.textContent = 'Data hingga 8 Desember 2026 Pukul 09.30 WIB';
+                    subEl.textContent = 'Arsip Data BKN • 886.583 Pelamar • 359.451 Submit • 23 Instansi';
+                } else if (state.activeTab === 'd4') {
+                    badgeEl.textContent = 'Data hingga 4 Desember 2026 Pukul 11.00 WIB';
+                    subEl.textContent = 'Arsip Data BKN • 570.546 Pelamar • 191.426 Submit • 22 Instansi Aktif';
+                } else if (state.activeTab === 'd1') {
+                    badgeEl.textContent = 'Data hingga 1 Desember 2026 Pukul 09.49 WIB';
+                    subEl.textContent = 'Arsip Data BKN • 297.061 Pelamar • 65.389 Submit • 22 Instansi Aktif';
+                } else {
+                    const keys = getCompareKeys();
+                    badgeEl.textContent = 'Perbandingan: ' + keys.fromLabel + ' 2026 → ' + keys.toLabel + ' 2026';
+                    subEl.textContent = 'Analisis Lonjakan Pelamar, Submit & Perubahan Keketatan CPNS 2026–2027';
+                }
+
+                document.querySelectorAll('.top-tab-btn, .bottom-tab-btn').forEach(function (btn) {
+                    btn.classList.toggle('active', btn.getAttribute('data-tab') === state.activeTab);
+                });
+
+                document.getElementById('compare-range-bar').classList.toggle('hidden', state.activeTab !== 'compare');
+                document.querySelectorAll('.compare-range-btn').forEach(function (btn) {
+                    btn.classList.toggle('active-dark', btn.getAttribute('data-range') === state.compareRange);
+                });
+
+                const hasBelumTayang = DATASET.some(function (d) { return isItemBelumTayang(d); });
+                document.getElementById('belum-tayang-wrapper').classList.toggle('hidden', !hasBelumTayang);
+
+                const optLonjakan = document.getElementById('opt-lonjakan');
+                optLonjakan.classList.toggle('hidden', state.activeTab !== 'compare');
+                if (state.activeTab !== 'compare' && state.chartMetric === 'lonjakan_pelamar') {
+                    state.chartMetric = 'pelamar';
+                }
+            }
+
+            // 5. UPDATE KPI CARDS
+            function updateKPIs() {
+                const pKey = getActivePeriodKey();
+                const activeInPeriod = DATASET.filter(function (d) { return d[pKey].pelamar !== null; });
+                const totalKuotaAktif = activeInPeriod.reduce(function (s, d) { return s + d.kuota; }, 0);
+                const totalKuotaAll = DATASET.reduce(function (s, d) { return s + d.kuota; }, 0);
+                const showAllKuota = pKey === 'd11' || pKey === 'd8' || state.showBelumTayang;
+
+                const totalP = activeInPeriod.reduce(function (s, d) { return s + d[pKey].pelamar; }, 0);
+                const totalS = activeInPeriod.reduce(function (s, d) { return s + d[pKey].submit; }, 0);
+                const avgK = totalP / totalKuotaAktif;
+
+                document.getElementById('kpi-pelamar').textContent = fmtNum(totalP);
+                document.getElementById('kpi-submit').textContent = fmtNum(totalS);
+                document.getElementById('kpi-kuota').textContent = fmtNum(showAllKuota ? totalKuotaAll : totalKuotaAktif);
+                document.getElementById('kpi-kuota-sub').textContent = (showAllKuota ? '23 instansi nasional' : '22 instansi aktif');
+                document.getElementById('kpi-avg-keketatan').textContent = fmtRatio1ToX(avgK);
+
+                if (state.activeTab === 'd1') {
+                    document.getElementById('kpi-pelamar-sub').textContent = 'Arsip 1 Des 2026';
+                    document.getElementById('kpi-submit-sub').innerHTML = '<strong style="color:#047857;">' + fmtPct((totalS / totalP) * 100) + '</strong> selesai daftar';
+                } else {
+                    let prevKey = 'd8';
+                    if (state.activeTab === 'd8') prevKey = 'd4';
+                    else if (state.activeTab === 'd4') prevKey = 'd1';
+                    else if (state.activeTab === 'compare') prevKey = getCompareKeys().from;
+
+                    const prevP = DATASET.reduce(function (s, d) { return s + (d[prevKey].pelamar || 0); }, 0);
+                    const prevS = DATASET.reduce(function (s, d) { return s + (d[prevKey].submit || 0); }, 0);
+                    const diffP = totalP - prevP;
+                    const diffS = totalS - prevS;
+
+                    document.getElementById('kpi-pelamar-sub').innerHTML =
+                        '<span style="background:#d1fae5;color:#047857;padding:2px 6px;border-radius:6px;font-weight:700;">+' +
+                        fmtNum(diffP) + ' (+' + fmtPct((diffP / prevP) * 100, 1) + ')</span> vs ' + getPeriodLabel(prevKey);
+                    document.getElementById('kpi-submit-sub').innerHTML =
+                        '<strong style="color:#047857;">' + fmtPct((totalS / totalP) * 100) + '</strong> (+' + fmtNum(diffS) + ')';
+                }
+
+                const terbanyak = activeInPeriod.reduce(function (a, b) { return a[pKey].pelamar > b[pKey].pelamar ? a : b; });
+                const terketat = activeInPeriod.reduce(function (a, b) { return a[pKey].keketatan > b[pKey].keketatan ? a : b; });
+                const terendah = activeInPeriod.reduce(function (a, b) { return a[pKey].keketatan < b[pKey].keketatan ? a : b; });
+
+                document.getElementById('kpi-terbanyak').textContent = terbanyak.short + ' (' + fmtNum(terbanyak[pKey].pelamar) + ')';
+                document.getElementById('kpi-terketat').textContent = terketat.short + ' (' + fmtRatio(terketat[pKey].keketatan) + ')';
+                document.getElementById('kpi-terendah').textContent = terendah.short + ' (' + fmtRatio(terendah[pKey].keketatan) + ')';
+            }
+
+            // 6. UPDATE KONTROL (QUICK SORT & FILTER PILLS)
+            function updateControls() {
+                const keys = getCompareKeys();
+                const chips = state.activeTab === 'compare'
+                    ? [
+                        { col: 'deltaPelamar', label: 'Lonjakan +Δ' },
+                        { col: 'pelamar', label: 'Pelamar ' + keys.toLabel },
+                        { col: 'submit', label: 'Submit ' + keys.toLabel },
+                        { col: 'kuota', label: 'Kuota' },
+                        { col: 'keketatan', label: 'Keketatan' },
+                        { col: 'name', label: 'Nama' }
+                    ]
+                    : [
+                        { col: 'pelamar', label: 'Pelamar' },
+                        { col: 'submit', label: 'Submit' },
+                        { col: 'kuota', label: 'Kuota' },
+                        { col: 'keketatan', label: 'Keketatan' },
+                        { col: 'rasio', label: 'Rasio Submit' },
+                        { col: 'name', label: 'Nama' }
+                    ];
+
+                const chipsEl = document.getElementById('quick-sort-chips');
+                chipsEl.innerHTML = chips.map(function (c) {
+                    const active = state.sortCol === c.col ? ' active-blue' : '';
+                    return '<button type="button" data-col="' + c.col + '" class="chip-btn sort-chip' + active + '">' + c.label + '</button>';
+                }).join('');
+
+                chipsEl.querySelectorAll('.sort-chip').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const col = btn.getAttribute('data-col');
+                        if (state.sortCol === col) {
+                            state.sortDir = state.sortDir === 'desc' ? 'asc' : 'desc';
+                        } else {
+                            state.sortCol = col;
+                            state.sortDir = col === 'name' ? 'asc' : 'desc';
+                        }
+                        renderAll();
+                    });
+                });
+
+                const dirBtn = document.getElementById('toggle-sort-dir-btn');
+                if (state.sortCol === 'name') {
+                    dirBtn.textContent = state.sortDir === 'asc' ? 'Abjad A → Z' : 'Abjad Z → A';
+                } else {
+                    dirBtn.textContent = state.sortDir === 'desc' ? 'Tertinggi ↓' : 'Terkecil ↑';
+                }
+
+                document.getElementById('view-card-btn').classList.toggle('active', state.mobileViewMode === 'card');
+                document.getElementById('view-table-btn').classList.toggle('active', state.mobileViewMode === 'table');
+
+                // Counter Filter Keketatan
+                const pKey = getActivePeriodKey();
+                const counts = { all: 0, sangat_ketat: 0, ketat: 0, sedang: 0, peluang_besar: 0, peluang_emas: 0 };
+                DATASET.forEach(function (d) {
+                    const bt = isItemBelumTayang(d);
+                    if (!state.showBelumTayang && bt) return;
+                    counts.all++;
+                    if (!bt) {
+                        const k = getKeketatanInfo(d[pKey].keketatan).key;
+                        if (counts[k] !== undefined) counts[k]++;
+                    }
+                });
+
+                const pills = [
+                    { key: 'all', label: 'Semua', count: counts.all },
+                    { key: 'sangat_ketat', label: '🔥 Sangat Ketat', count: counts.sangat_ketat },
+                    { key: 'ketat', label: '⚡ Ketat', count: counts.ketat },
+                    { key: 'sedang', label: '⚖️ Sedang', count: counts.sedang },
+                    { key: 'peluang_besar', label: '🌿 Peluang Besar', count: counts.peluang_besar },
+                    { key: 'peluang_emas', label: '💎 Peluang Emas', count: counts.peluang_emas }
+                ];
+
+                const pillsEl = document.getElementById('keketatan-filter-pills');
+                pillsEl.innerHTML = pills.map(function (p) {
+                    const active = state.filterKeketatan === p.key ? ' active-dark' : '';
+                    return '<button type="button" data-filter="' + p.key + '" class="chip-btn keketatan-pill' + active + '">' +
+                        '<span>' + p.label + '</span>' +
+                        '<span class="chip-count tabular-nums">' + p.count + '</span>' +
+                        '</button>';
+                }).join('');
+
+                pillsEl.querySelectorAll('.keketatan-pill').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        state.filterKeketatan = btn.getAttribute('data-filter');
+                        renderAll();
+                    });
+                });
+
+                document.getElementById('chart-metric').value = state.chartMetric;
+                document.getElementById('chart-limit').value = String(state.chartLimit);
+            }
+
+            // 7. FILTER & SORT DATA
+            function getSortValue(item, col) {
+                const pKey = getActivePeriodKey();
+                if (col === 'name') return item.name;
+                if (col === 'kuota') return item.kuota;
+                if (col === 'deltaPelamar') return getCompareStats(item).deltaPelamar;
+                if (col === 'deltaSubmit') return getCompareStats(item).deltaSubmit;
+                if (col === 'pelamar') return item[pKey].pelamar;
+                if (col === 'submit') return item[pKey].submit;
+                if (col === 'keketatan') return item[pKey].keketatan;
+                if (col === 'rasio') return item[pKey].rasio;
+                return null;
+            }
+
+            function getProcessedData() {
+                const q = state.searchQuery.trim().toLowerCase();
+                const pKey = getActivePeriodKey();
+
+                const filtered = DATASET.filter(function (d) {
+                    const bt = isItemBelumTayang(d);
+                    if (!state.showBelumTayang && bt) return false;
+                    if (state.filterKeketatan !== 'all') {
+                        if (bt) return false;
+                        if (getKeketatanInfo(d[pKey].keketatan).key !== state.filterKeketatan) return false;
+                    }
+                    if (!q) return true;
+                    return d.name.toLowerCase().indexOf(q) !== -1 || d.short.toLowerCase().indexOf(q) !== -1;
+                });
+
+                filtered.sort(function (a, b) {
+                    const btA = isItemBelumTayang(a);
+                    const btB = isItemBelumTayang(b);
+                    if (state.sortCol !== 'name' && state.sortCol !== 'kuota') {
+                        if (btA && !btB) return 1;
+                        if (!btA && btB) return -1;
+                    }
+                    const valA = getSortValue(a, state.sortCol);
+                    const valB = getSortValue(b, state.sortCol);
+                    if (state.sortCol === 'name') {
+                        return state.sortDir === 'asc' ? valA.localeCompare(valB, 'id') : valB.localeCompare(valA, 'id');
+                    }
+                    if (valA === null && valB === null) return 0;
+                    if (valA === null) return 1;
+                    if (valB === null) return -1;
+                    return state.sortDir === 'asc' ? valA - valB : valB - valA;
+                });
+
+                return filtered;
+            }
+
+            // 8. RENDER GRAFIK BATANG HORIZONTAL (100% PURE HTML/CSS - SINGLE & DUAL BAR)
+            function renderChart(data) {
+                const bodyEl = document.getElementById('chart-body');
+                bodyEl.classList.toggle('hidden', !state.chartVisible);
+                document.getElementById('toggle-chart-btn').textContent = state.chartVisible ? 'Sembunyikan' : 'Tampilkan';
+                if (!state.chartVisible) return;
+
+                const activeData = data.filter(function (d) { return !isItemBelumTayang(d); });
+                const slice = activeData.slice(0, state.chartLimit);
+                const pKey = getActivePeriodKey();
+                const tgl = getPeriodLabel(pKey);
+
+                let title = 'Grafik Jumlah Pelamar (' + tgl + ')';
+                if (state.chartMetric === 'submit') title = 'Grafik Jumlah Submit (' + tgl + ')';
+                else if (state.chartMetric === 'kuota') title = 'Grafik Kuota Formasi Resmi';
+                else if (state.chartMetric === 'keketatan') title = 'Grafik Rasio Keketatan (' + tgl + ')';
+                else if (state.chartMetric === 'pelamar_vs_kuota') title = 'Grafik Pelamar vs Kuota (' + tgl + ')';
+                else if (state.chartMetric === 'lonjakan_pelamar' && state.activeTab === 'compare') {
+                    const keys = getCompareKeys();
+                    title = 'Grafik Lonjakan Pelamar (' + keys.fromLabel + ' → ' + keys.toLabel + ')';
+                }
+
+                document.getElementById('chart-title').textContent = title;
+                document.getElementById('chart-subtitle').textContent = 'Menampilkan ' + slice.length + ' dari ' + activeData.length + ' instansi aktif';
+
+                if (slice.length === 0) {
+                    bodyEl.innerHTML = '<div style="text-align:center;padding:20px;font-size:12.5px;color:#64748b;">Tidak ada data grafik untuk filter ini.</div>';
+                    return;
+                }
+
+                // Mode Dual Bar: Pelamar vs Kuota
+                if (state.chartMetric === 'pelamar_vs_kuota') {
+                    const maxVal = Math.max.apply(null, slice.map(function (d) {
+                        return Math.max(d[pKey].pelamar || 0, d.kuota);
+                    })) || 1;
+
+                    const legendHtml = '<div class="chart-legend-inline">' +
+                        '<span><span class="legend-dot" style="background:#1d63b8;"></span>Pelamar (' + tgl + ')</span>' +
+                        '<span><span class="legend-dot" style="background:#6366f1;"></span>Kuota Formasi</span>' +
+                    '</div>';
+
+                    const rowsHtml = slice.map(function (d) {
+                        const pPct = Math.max(2, (d[pKey].pelamar / maxVal) * 100);
+                        const kPct = Math.max(2, (d.kuota / maxVal) * 100);
+                        return '<div class="bar-row" title="' + d.name + ' | Pelamar: ' + fmtNum(d[pKey].pelamar) + ' | Kuota: ' + fmtNum(d.kuota) + '">' +
+                            '<div class="bar-label">' + d.short + '</div>' +
+                            '<div class="dual-bar-stack">' +
+                                '<div class="dual-bar-line">' +
+                                    '<div class="dual-track"><div class="bar-fill" style="width:' + pPct.toFixed(1) + '%;background:#1d63b8;"></div></div>' +
+                                    '<div class="dual-val tabular-nums" style="color:#1d63b8;">' + fmtNum(d[pKey].pelamar) + '</div>' +
+                                '</div>' +
+                                '<div class="dual-bar-line">' +
+                                    '<div class="dual-track"><div class="bar-fill" style="width:' + kPct.toFixed(1) + '%;background:#6366f1;"></div></div>' +
+                                    '<div class="dual-val tabular-nums" style="color:#4f46e5;">' + fmtNum(d.kuota) + '</div>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>';
+                    }).join('');
+
+                    bodyEl.innerHTML = legendHtml + rowsHtml;
+                    return;
+                }
+
+                // Mode Single Bar
+                const items = slice.map(function (d) {
+                    let val = 0;
+                    let text = '';
+                    let color = '#1d63b8';
+                    if (state.chartMetric === 'submit') {
+                        val = d[pKey].submit;
+                        text = fmtNum(val);
+                        color = '#059669';
+                    } else if (state.chartMetric === 'kuota') {
+                        val = d.kuota;
+                        text = fmtNum(val);
+                        color = '#4f46e5';
+                    } else if (state.chartMetric === 'keketatan') {
+                        val = d[pKey].keketatan;
+                        text = fmtRatio(val);
+                        color = getKeketatanInfo(val).color;
+                    } else if (state.chartMetric === 'lonjakan_pelamar' && state.activeTab === 'compare') {
+                        val = Math.max(0, getCompareStats(d).deltaPelamar || 0);
+                        text = '+' + fmtNum(val);
+                        color = '#059669';
+                    } else {
+                        val = d[pKey].pelamar;
+                        text = fmtNum(val);
+                        color = '#1d63b8';
+                    }
+                    return { short: d.short, name: d.name, val: val, text: text, color: color };
+                });
+
+                const maxV = Math.max.apply(null, items.map(function (i) { return i.val; })) || 1;
+
+                bodyEl.innerHTML = items.map(function (item) {
+                    const pct = Math.max(2, (item.val / maxV) * 100);
+                    return '<div class="bar-row" title="' + item.name + ': ' + item.text + '">' +
+                        '<div class="bar-label">' + item.short + '</div>' +
+                        '<div class="bar-track-wrap">' +
+                            '<div class="bar-track">' +
+                                '<div class="bar-fill" style="width:' + pct.toFixed(1) + '%;background:' + item.color + ';"></div>' +
+                            '</div>' +
+                            '<div class="bar-value tabular-nums">' + item.text + '</div>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+            }
+
+            // 9. RENDER DATA (MOBILE CARDS & RESPONSIVE TABLE)
+            function renderDataViews(data) {
+                const isMobile = window.innerWidth < 768;
+                const showCards = isMobile && state.mobileViewMode === 'card';
+                const cardEl = document.getElementById('mobile-card-list');
+                const tableEl = document.getElementById('table-wrapper');
+                const emptyEl = document.getElementById('empty-state');
+
+                if (data.length === 0) {
+                    cardEl.classList.add('hidden');
+                    tableEl.classList.add('hidden');
+                    emptyEl.classList.remove('hidden');
+                    return;
+                }
+                emptyEl.classList.add('hidden');
+
+                const activeInView = data.filter(function (d) { return !isItemBelumTayang(d); });
+                const numericCol = state.sortCol === 'name'
+                    ? (state.activeTab === 'compare' ? 'deltaPelamar' : 'pelamar')
+                    : state.sortCol;
+                const vals = activeInView.map(function (d) { return getSortValue(d, numericCol); }).filter(function (v) { return v !== null; });
+                const maxVal = vals.length > 0 ? Math.max.apply(null, vals) : null;
+                const minVal = vals.length > 0 ? Math.min.apply(null, vals) : null;
+
+                if (showCards) {
+                    cardEl.classList.remove('hidden');
+                    tableEl.classList.add('hidden');
+                    renderMobileCards(data, activeInView.length, numericCol, maxVal, minVal);
+                } else {
+                    cardEl.classList.add('hidden');
+                    tableEl.classList.remove('hidden');
+                    renderTable(data, activeInView.length, numericCol, maxVal, minVal);
+                }
+            }
+
+            function renderMobileCards(data, activeCount, numericCol, maxVal, minVal) {
+                const container = document.getElementById('mobile-card-list');
+                const pKey = getActivePeriodKey();
+                const keys = getCompareKeys();
+
+                container.innerHTML = data.map(function (item, idx) {
+                    const bt = isItemBelumTayang(item);
+                    const cur = getSortValue(item, numericCol);
+                    const isMax = !bt && activeCount > 1 && cur === maxVal;
+                    const isMin = !bt && activeCount > 1 && cur === minVal && maxVal !== minVal;
+
+                    let badge = '';
+                    if (bt) badge = '<span class="badge badge-belum">Belum Tayang</span>';
+                    else if (isMax) badge = '<span class="badge badge-max">★ Tertinggi</span>';
+                    else if (isMin) badge = '<span class="badge badge-min">▼ Terkecil</span>';
+
+                    if (state.activeTab === 'compare') {
+                        const cs = getCompareStats(item);
+                        const kFrom = getKeketatanInfo(cs.fromK);
+                        const kTo = getKeketatanInfo(cs.toK);
+                        const changed = !bt && !cs.newlyLaunched && kFrom.key !== kTo.key;
+
+                        return '<article class="inst-card' + (bt ? ' is-belum' : '') + '">' +
+                            '<div class="inst-card-head">' +
+                                '<div class="inst-card-title-wrap">' +
+                                    '<span class="rank-num">' + (idx + 1) + '</span>' +
+                                    '<div>' +
+                                        '<div class="inst-name">' + item.name + '</div>' +
+                                        '<div class="inst-meta">' + item.short + ' • Kuota ' + fmtNum(item.kuota) + '</div>' +
+                                    '</div>' +
+                                '</div>' +
+                                '<div class="card-badges">' +
+                                    (cs.newlyLaunched ? '<span class="badge badge-baru">✨ Baru Tayang</span>' : badge) +
+                                '</div>' +
+                            '</div>' +
+                            (bt
+                                ? '<div style="font-size:12px;color:#92400e;background:#fef3c7;padding:8px 10px;border-radius:10px;font-weight:600;">Data pelamar &amp; submit belum tayang pada periode ini.</div>'
+                                : '<div class="stat-grid-2">' +
+                                    '<div class="stat-box blue">' +
+                                        '<span class="stat-box-label">Pelamar (' + keys.fromLabel + ' → ' + keys.toLabel + ')</span>' +
+                                        '<span class="stat-box-val tabular-nums">' + (cs.newlyLaunched ? 'Baru → ' : fmtNum(item[keys.from].pelamar) + ' → ') + fmtNum(item[keys.to].pelamar) + '</span>' +
+                                        '<span style="display:inline-block;margin-top:4px;font-size:10.5px;font-weight:700;color:#047857;background:#d1fae5;padding:2px 6px;border-radius:6px;">' + fmtSigned(cs.deltaPelamar) + (cs.pctPelamar !== null ? ' (+' + fmtPct(cs.pctPelamar) + ')' : ' (Baru)') + '</span>' +
+                                    '</div>' +
+                                    '<div class="stat-box green">' +
+                                        '<span class="stat-box-label">Submit ' + keys.toLabel + '</span>' +
+                                        '<span class="stat-box-val tabular-nums">' + fmtNum(item[keys.to].submit) + '</span>' +
+                                        '<span style="display:inline-block;margin-top:4px;font-size:11px;font-weight:700;color:' + (cs.deltaSubmit >= 0 ? '#047857' : '#be123c') + ';">' + fmtSigned(cs.deltaSubmit) + ' submit</span>' +
+                                    '</div>' +
+                                  '</div>' +
+                                  '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding-top:8px;border-top:1px solid #f1f5f9;font-size:11.5px;">' +
+                                    '<span style="color:#64748b;font-weight:600;">Keketatan (' + fmtRatio1ToX(cs.toK) + '):</span>' +
+                                    (changed
+                                        ? '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;"><span class="badge ' + kFrom.cls + '">' + kFrom.label + '</span><span>→</span><span class="badge ' + kTo.cls + '">' + kTo.label + '</span></div>'
+                                        : '<span class="badge ' + kTo.cls + '">' + kTo.label + '</span>') +
+                                  '</div>') +
+                        '</article>';
+                    }
+
+                    const snap = item[pKey];
+                    const kInfo = getKeketatanInfo(snap.keketatan);
+
+                    return '<article class="inst-card' + (bt ? ' is-belum' : '') + '">' +
+                        '<div class="inst-card-head">' +
+                            '<div class="inst-card-title-wrap">' +
+                                '<span class="rank-num">' + (idx + 1) + '</span>' +
+                                '<div>' +
+                                    '<div class="inst-name">' + item.name + '</div>' +
+                                    '<div class="inst-meta">' + item.short + '</div>' +
+                                '</div>' +
+                            '</div>' +
+                            '<div class="card-badges">' +
+                                badge +
+                                '<span class="badge ' + kInfo.cls + '">' + kInfo.label + '</span>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="stat-grid-2">' +
+                            '<div class="stat-box blue"><span class="stat-box-label">Pelamar</span><span class="stat-box-val tabular-nums">' + fmtNum(snap.pelamar) + '</span></div>' +
+                            '<div class="stat-box green"><span class="stat-box-label">Submit</span><span class="stat-box-val tabular-nums">' + fmtNum(snap.submit) + '</span></div>' +
+                            '<div class="stat-box indigo"><span class="stat-box-label">Kuota Formasi</span><span class="stat-box-val tabular-nums">' + fmtNum(item.kuota) + '</span></div>' +
+                            '<div class="stat-box"><span class="stat-box-label">Keketatan</span><span class="stat-box-val tabular-nums">' + fmtRatio1ToX(snap.keketatan) + '</span></div>' +
+                        '</div>' +
+                        (!bt
+                            ? '<div class="progress-wrap">' +
+                                '<div class="progress-head"><span>Rasio Selesai Submit</span><strong style="color:#0f172a;" class="tabular-nums">' + fmtPct(snap.rasio) + '</strong></div>' +
+                                '<div class="progress-track"><div class="progress-fill" style="width:' + Math.min(100, Math.max(snap.rasio, 2)) + '%;"></div></div>' +
+                              '</div>'
+                            : '') +
+                    '</article>';
+                }).join('');
+            }
+
+            function getSortIcon(col) {
+                if (col === state.sortCol) {
+                    return state.sortDir === 'asc' ? ' <span style="color:#38bdf8;">↑</span>' : ' <span style="color:#38bdf8;">↓</span>';
+                }
+                return ' <span style="opacity:0.35;">↕</span>';
+            }
+
+            function renderTable(data, activeCount, numericCol, maxVal, minVal) {
+                const thead = document.getElementById('table-head');
+                const tbody = document.getElementById('table-body');
+                const pKey = getActivePeriodKey();
+                const keys = getCompareKeys();
+
+                const cols = state.activeTab === 'compare'
+                    ? [
+                        { key: 'name', label: 'Instansi', align: 'left', sticky: true },
+                        { key: 'kuota', label: 'Kuota', align: 'right' },
+                        { key: 'pelamar', label: 'Pelamar ' + keys.toLabel, align: 'right' },
+                        { key: 'deltaPelamar', label: 'Lonjakan Pelamar', align: 'right' },
+                        { key: 'submit', label: 'Submit ' + keys.toLabel, align: 'right' },
+                        { key: 'deltaSubmit', label: 'Lonjakan Submit', align: 'right' },
+                        { key: 'keketatan', label: 'Status Keketatan', align: 'right' }
+                    ]
+                    : [
+                        { key: 'name', label: 'Instansi', align: 'left', sticky: true },
+                        { key: 'kuota', label: 'Kuota Formasi', align: 'right' },
+                        { key: 'pelamar', label: 'Pelamar', align: 'right' },
+                        { key: 'submit', label: 'Submit', align: 'right' },
+                        { key: 'keketatan', label: 'Keketatan', align: 'right' },
+                        { key: 'rasio', label: 'Rasio Submit', align: 'right' }
+                    ];
+
+                thead.innerHTML = '<tr>' +
+                    '<th class="text-center" style="width:44px;">No</th>' +
+                    cols.map(function (c) {
+                        const cls = 'sortable' + (c.align === 'right' ? ' text-right' : '') + (c.sticky ? ' col-sticky' : '');
+                        return '<th class="' + cls + '" data-col="' + c.key + '">' + c.label + getSortIcon(c.key) + '</th>';
+                    }).join('') +
+                '</tr>';
+
+                thead.querySelectorAll('th.sortable').forEach(function (th) {
+                    th.addEventListener('click', function () {
+                        const col = th.getAttribute('data-col');
+                        if (state.sortCol === col) {
+                            state.sortDir = state.sortDir === 'desc' ? 'asc' : 'desc';
+                        } else {
+                            state.sortCol = col;
+                            state.sortDir = col === 'name' ? 'asc' : 'desc';
+                        }
+                        renderAll();
+                    });
+                });
+
+                const maxP = Math.max.apply(null, DATASET.map(function (d) { return d[pKey].pelamar || 0; })) || 1;
+                const maxS = Math.max.apply(null, DATASET.map(function (d) { return d[pKey].submit || 0; })) || 1;
+
+                tbody.innerHTML = data.map(function (item, idx) {
+                    const bt = isItemBelumTayang(item);
+                    const cur = getSortValue(item, numericCol);
+                    const isMax = !bt && activeCount > 1 && cur === maxVal;
+                    const isMin = !bt && activeCount > 1 && cur === minVal && maxVal !== minVal;
+
+                    let badge = '';
+                    if (bt) badge = '<span class="badge badge-belum">Belum Tayang</span>';
+                    else if (isMax) badge = '<span class="badge badge-max">★ Tertinggi</span>';
+                    else if (isMin) badge = '<span class="badge badge-min">▼ Terkecil</span>';
+
+                    const instTd = '<td class="col-sticky">' +
+                        '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">' +
+                            '<strong style="color:#0f172a;">' + item.name + '</strong>' +
+                            '<span class="badge-short">' + item.short + '</span>' +
+                            badge +
+                        '</div>' +
+                    '</td>';
+
+                    if (state.activeTab === 'compare') {
+                        const cs = getCompareStats(item);
+                        const kFrom = getKeketatanInfo(cs.fromK);
+                        const kTo = getKeketatanInfo(cs.toK);
+                        const changed = !bt && !cs.newlyLaunched && kFrom.key !== kTo.key;
+
+                        return '<tr class="' + (bt ? 'row-belum' : '') + '">' +
+                            '<td class="text-center" style="color:#94a3b8;font-weight:700;">' + (idx + 1) + '</td>' +
+                            instTd +
+                            '<td class="text-right tabular-nums" style="font-weight:600;">' + fmtNum(item.kuota) + '</td>' +
+                            '<td class="text-right tabular-nums" style="font-weight:800;">' + fmtNum(item[keys.to].pelamar) + '</td>' +
+                            '<td class="text-right tabular-nums" style="white-space:nowrap;">' +
+                                (bt ? '—' : (cs.newlyLaunched
+                                    ? '<span class="badge badge-baru">✨ Baru Tayang (+' + fmtNum(cs.deltaPelamar) + ')</span>'
+                                    : '<span class="badge badge-peluang-besar">' + fmtSigned(cs.deltaPelamar) + ' (+' + fmtPct(cs.pctPelamar) + ')</span>')) +
+                            '</td>' +
+                            '<td class="text-right tabular-nums" style="font-weight:600;">' + fmtNum(item[keys.to].submit) + '</td>' +
+                            '<td class="text-right tabular-nums" style="font-weight:700;color:' + (cs.deltaSubmit >= 0 ? '#047857' : '#be123c') + ';">' + fmtSigned(cs.deltaSubmit) + '</td>' +
+                            '<td class="text-right" style="white-space:nowrap;">' +
+                                (bt
+                                    ? '<span class="badge badge-belum">Belum Tayang</span>'
+                                    : (cs.newlyLaunched
+                                        ? '<span class="badge badge-baru">✨ Baru Tayang • ' + kTo.label + '</span>'
+                                        : (changed
+                                            ? '<span class="badge ' + kFrom.cls + '">' + kFrom.label + '</span> → <span class="badge ' + kTo.cls + '">' + kTo.label + '</span>'
+                                            : '<span class="badge ' + kTo.cls + '">' + kTo.label + '</span>')) +
+                                      '<div class="tabular-nums" style="font-size:10.5px;color:#64748b;margin-top:2px;">' + fmtRatio1ToX(cs.toK) + '</div>') +
+                            '</td>' +
+                        '</tr>';
+                    }
+
+                    const snap = item[pKey];
+                    const kInfo = getKeketatanInfo(snap.keketatan);
+                    const pW = snap.pelamar ? Math.max((snap.pelamar / maxP) * 100, 2) : 0;
+                    const sW = snap.submit ? Math.max((snap.submit / maxS) * 100, 2) : 0;
+
+                    return '<tr class="' + (bt ? 'row-belum' : '') + '">' +
+                        '<td class="text-center" style="color:#94a3b8;font-weight:700;">' + (idx + 1) + '</td>' +
+                        instTd +
+                        '<td class="text-right tabular-nums" style="font-weight:600;">' + fmtNum(item.kuota) + '</td>' +
+                        '<td class="text-right tabular-nums" style="min-width:110px;">' +
+                            '<div style="font-weight:800;">' + fmtNum(snap.pelamar) + '</div>' +
+                            (!bt ? '<div class="mini-bar-bg"><div class="mini-bar-blue" style="width:' + pW.toFixed(1) + '%;"></div></div>' : '') +
+                        '</td>' +
+                        '<td class="text-right tabular-nums" style="min-width:100px;">' +
+                            '<div style="font-weight:700;">' + fmtNum(snap.submit) + '</div>' +
+                            (!bt ? '<div class="mini-bar-bg"><div class="mini-bar-green" style="width:' + sW.toFixed(1) + '%;"></div></div>' : '') +
+                        '</td>' +
+                        '<td class="text-right" style="white-space:nowrap;">' +
+                            '<span class="badge ' + kInfo.cls + '">' + kInfo.label + '</span>' +
+                            '<div class="tabular-nums" style="font-size:11px;font-weight:700;color:#475569;margin-top:2px;">' + fmtRatio1ToX(snap.keketatan) + '</div>' +
+                        '</td>' +
+                        '<td class="text-right tabular-nums" style="font-weight:700;">' + fmtPct(snap.rasio) + '</td>' +
+                    '</tr>';
+                }).join('');
+            }
+
+            // 10. RENDER UTAMA & EVENT LISTENERS
+            function renderAll() {
+                updateNavigation();
+                updateKPIs();
+                updateControls();
+                const processed = getProcessedData();
+                renderChart(processed);
+                renderDataViews(processed);
+            }
+
+            function switchTab(newTab) {
+                if (newTab === state.activeTab) return;
+                state.activeTab = newTab;
+                state.sortCol = newTab === 'compare' ? 'deltaPelamar' : 'pelamar';
+                state.sortDir = 'desc';
+                if (newTab === 'compare') state.chartMetric = 'lonjakan_pelamar';
+                else if (state.chartMetric === 'lonjakan_pelamar') state.chartMetric = 'pelamar';
+                renderAll();
+            }
+
+            function init() {
+                if (initialized) return;
+                initialized = true;
+
+                document.querySelectorAll('.top-tab-btn, .bottom-tab-btn').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        switchTab(btn.getAttribute('data-tab'));
+                    });
+                });
+
+                document.querySelectorAll('.compare-range-btn').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        state.compareRange = btn.getAttribute('data-range');
+                        renderAll();
+                    });
+                });
+
+                const searchInput = document.getElementById('search-input');
+                const clearBtn = document.getElementById('clear-search');
+                searchInput.addEventListener('input', function (e) {
+                    state.searchQuery = e.target.value;
+                    clearBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+                    renderAll();
+                });
+                clearBtn.addEventListener('click', function () {
+                    searchInput.value = '';
+                    state.searchQuery = '';
+                    clearBtn.classList.add('hidden');
+                    searchInput.focus();
+                    renderAll();
+                });
+
+                document.getElementById('reset-filter-btn').addEventListener('click', function () {
+                    searchInput.value = '';
+                    state.searchQuery = '';
+                    state.filterKeketatan = 'all';
+                    clearBtn.classList.add('hidden');
+                    renderAll();
+                });
+
+                document.getElementById('toggle-belum-tayang').addEventListener('change', function (e) {
+                    state.showBelumTayang = e.target.checked;
+                    renderAll();
+                });
+
+                document.getElementById('toggle-sort-dir-btn').addEventListener('click', function () {
+                    state.sortDir = state.sortDir === 'desc' ? 'asc' : 'desc';
+                    renderAll();
+                });
+
+                document.getElementById('view-card-btn').addEventListener('click', function () {
+                    state.mobileViewMode = 'card';
+                    renderAll();
+                });
+                document.getElementById('view-table-btn').addEventListener('click', function () {
+                    state.mobileViewMode = 'table';
+                    renderAll();
+                });
+
+                document.getElementById('toggle-legend-btn').addEventListener('click', function () {
+                    document.getElementById('keketatan-legend-panel').classList.toggle('hidden');
+                });
+
+                document.getElementById('chart-metric').addEventListener('change', function (e) {
+                    state.chartMetric = e.target.value;
+                    renderChart(getProcessedData());
+                });
+                document.getElementById('chart-limit').addEventListener('change', function (e) {
+                    state.chartLimit = parseInt(e.target.value, 10);
+                    renderChart(getProcessedData());
+                });
+                document.getElementById('toggle-chart-btn').addEventListener('click', function () {
+                    state.chartVisible = !state.chartVisible;
+                    renderChart(getProcessedData());
+                });
+
+                let resizeTimer;
+                window.addEventListener('resize', function () {
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(function () {
+                        renderDataViews(getProcessedData());
+                    }, 120);
+                });
+
+                renderAll();
+            }
+
+            // Render sinkron langsung + fallback DOMContentLoaded
+            init();
+            document.addEventListener('DOMContentLoaded', init);
+        })();
+    </script>
+</body>
+</html>
